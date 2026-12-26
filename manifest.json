@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Medium Markdown",
+  "version": "1.1.1",
+  "description": "Format selected Markdown in a Medium story, or convert it automatically as you paste and type.",
+  "minimum_chrome_version": "111",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://medium.com/*"],
+  "icons": { "16": "icon16.png", "32": "icon32.png", "128": "icon128.png" },
+  "action": {
+    "default_title": "Format selected Markdown",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://medium.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://medium.com/*"],
+      "js": ["selection.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
