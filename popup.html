@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medium Markdown</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon128.png" width="36" height="36" alt="">
+    <h1>Medium Markdown</h1>
+  </header>
+  <main>
+    <section id="hint" hidden>
+      <svg viewBox="0 0 48 36" width="48" height="36" aria-hidden="true">
+        <rect x="1" y="12" width="36" height="11" rx="2" fill="#c6ead5"/>
+        <path d="M4 6h37M4 17.5h29M4 29h21M38 10h6m-3 0v15m-3 0h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <h2></h2>
+      <p></p>
+    </section>
+    <section id="selection" hidden>
+      <div class="toolbar">
+        <h2>Preview <span id="count"></span></h2>
+        <button id="copy" type="button">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/>
+          </svg>
+          Copy formatted
+        </button>
+      </div>
+      <article id="preview" tabindex="0" aria-label="Formatted preview"></article>
+    </section>
+    <button id="format" class="primary" type="button" disabled>Format selection</button>
+    <a id="open" class="primary" href="https://medium.com/new-story" target="_blank" rel="noopener noreferrer" hidden>Open Medium editor</a>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
