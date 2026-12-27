@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="icon128.png" width="96" height="96" alt="Medium Markdown icon">
   <h1>Medium Markdown</h1>
   <p><strong>Write in Markdown. Publish in style.</strong></p>
   <p>A lightweight Chrome extension that turns Markdown into rich text directly in the Medium story editor.</p>
@@ -41,12 +40,18 @@ Writing a technical article in Markdown is easy. Rebuilding every heading, list,
    git clone https://github.com/syrex1013/MediumMarkdown.git
    ```
 
-2. Open `chrome://extensions` in Google Chrome (version 111 or newer).
-3. Enable **Developer mode**.
-4. Click **Load unpacked** and select the `MediumMarkdown` folder containing `manifest.json`.
-5. Pin the extension to your toolbar if desired.
+2. Restore the original extension icons if the PNG files are absent:
 
-No dependency installation or build step is required for the packaged version.
+   ```bash
+   python3 restore-icons.py
+   ```
+
+3. Open `chrome://extensions` in Google Chrome (version 111 or newer).
+4. Enable **Developer mode**.
+5. Click **Load unpacked** and select the `MediumMarkdown` folder containing `manifest.json`.
+6. Pin the extension to your toolbar if desired.
+
+No dependency installation is required. The asset restoration script uses only Python’s standard library and recreates the original PNG files byte-for-byte.
 
 ## How it works
 
@@ -119,7 +124,8 @@ MediumMarkdown/
 ├── popup.html                # Toolbar popup
 ├── popup.css                 # Popup styles
 ├── popup.js                  # Preview and clipboard workflow
-├── icon16.png
+├── restore-icons.py          # Restores original PNG assets
+├── icon16.png                # Generated if absent
 ├── icon32.png
 ├── icon128.png
 ├── privacy-policy.html
